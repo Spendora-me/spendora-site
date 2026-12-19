@@ -852,3 +852,13 @@ html.cta-hot .mark .mark-water { transform: translateY(-46px) }
   .gap-h { font-size: 10px }
   .hero-inner::before { top: 60px }
 }
+
+/* ===== Burgundy-tinted page (Amb, 19 Dec) ===== */
+:root { --paper: #F4E7EA; --paper-2: #EAD6DB; --line: #E4CDD3; --line-2: #D9BCC4 }
+body { background: var(--paper) }
+.hero-bg .g2 { background: radial-gradient(circle, #E9C9D1, transparent 70%) }
+.hero-bg .grid { opacity: .7 }
+.hero-inner::before { background: linear-gradient(180deg, rgba(142,27,58,.30) 0%, rgba(142,27,58,.16) 55%, rgba(142,27,58,0) 92%); -webkit-background-clip: text; background-clip: text }
+header.scrolled, .nav-shell { backdrop-filter: blur(14px) }
+.sort-seg { background: #F1E3E6 }
+.table-tile .crow:not(.head):hover { background: #FBF3F5 }
