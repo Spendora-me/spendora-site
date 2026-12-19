@@ -10,11 +10,14 @@ const TABS = {
 }
 const LEAKS = ['Spend on low-margin SKUs', 'High-return regions (COD)', 'Ads on out-of-stock items']
 const CAMPAIGNS = [
-  { name: 'Prospecting · Broad', ch: 'meta', share: 0.34, roas: 3.9, poas: 0.7, status: 'Fix' },
-  { name: 'Retargeting · 7-day', ch: 'meta', share: 0.3, roas: 4.6, poas: 1.6, status: 'Scale' },
-  { name: 'Search · Brand terms', ch: 'google', share: 0.14, roas: 9.8, poas: 0.4, status: 'Cut' },
-  { name: 'Shopping · Catalogue', ch: 'google', share: 0.22, roas: 2.9, poas: 1.3, status: 'Scale' },
+  { name: 'Prospecting · Broad', ch: 'meta', share: 0.34, roas: 3.9, poas: 0.7, status: 'Fix', why: 'Wins cheap first orders, but COD returns wipe out the margin.' },
+  { name: 'Retargeting · 7-day', ch: 'meta', share: 0.3, roas: 4.6, poas: 1.6, status: 'Scale', why: 'Still profitable after COGS, shipping and returns. Room for more budget.' },
+  { name: 'Search · Brand terms', ch: 'google', share: 0.14, roas: 9.8, poas: 0.4, status: 'Cut', why: 'Mostly buyers who were coming anyway. It takes credit, not new profit.' },
+  { name: 'Shopping · Catalogue', ch: 'google', share: 0.22, roas: 2.9, poas: 1.3, status: 'Scale', why: 'High-margin SKUs carry it. Scale while stock holds.' },
 ]
+const SORTS = { spend: (a, b) => b.share - a.share, gap: (a, b) => (b.roas - b.poas) - (a.roas - a.poas) }
+const SCALE = 10 // dumbbell axis, 0–10x
+const pct = (x) => Math.min(x, SCALE) / SCALE * 100
 const W = 600, H = 200, MAX = 4.2
 const pt = (v, i, n) => [(i / (n - 1)) * W, H - (v / MAX) * (H - 12)]
 const toPath = (arr) => arr.map((v, i) => (i ? 'L' : 'M') + pt(v, i, arr.length).join(',')).join(' ')
@@ -74,6 +77,7 @@ function Chart({ tab, data }) {
 export default function Dashboard() {
   const { cur, setCur, pinned } = useCurrency()
   const [tab, setTab] = useState('all')
+  const [sort, setSort] = useState('spend')
   const shown = cur
   const ref = useRef(null)
 
@@ -83,7 +87,7 @@ export default function Dashboard() {
   const spend = C.demo.spend * T.share
   const roas = T.roas[T.roas.length - 1], poas = T.poas[T.poas.length - 1]
   const maxLeak = Math.max(...C.demo.leaks)
-  const rows = CAMPAIGNS.filter((c) => tab === 'all' || c.ch === tab)
+  const rows = CAMPAIGNS.filter((c) => tab === 'all' || c.ch === tab).sort(SORTS[sort])
   const fmt = (n) => compact(n, shown)
 
   return (
@@ -127,19 +131,34 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="tile table-tile">
-            <div className="tile-head"><span>Campaigns</span><span className="muted">sorted by spend</span></div>
+            <div className="tile-head"><span>Campaigns</span>
+              <div className="sort-seg" role="group" aria-label="Sort campaigns">
+                <button className={sort === 'spend' ? 'on' : ''} onClick={() => setSort('spend')}>By spend</button>
+                <button className={sort === 'gap' ? 'on' : ''} onClick={() => setSort('gap')}>By profit gap</button>
+              </div>
+            </div>
             <div className="ctable" role="table">
-              <div className="crow head" role="row"><span>Campaign</span><span>Spend</span><span>ROAS</span><span>POAS</span><span>Action</span></div>
-              {rows.map((c) => (
-                <div className="crow" role="row" key={c.name}>
-                  <span className="cname"><i className={'ch ' + c.ch}>{c.ch === 'meta' ? 'M' : 'G'}</i>{c.name}</span>
-                  <span><Counter value={C.demo.spend * c.share} fmt={fmt} /></span>
-                  <span>{c.roas.toFixed(1)}x</span>
-                  <span className={c.poas >= 1 ? 'pos' : 'neg'}>{c.poas.toFixed(1)}x</span>
-                  <span><em className={'st ' + c.status.toLowerCase()}>{c.status}</em></span>
+              <div className="crow head" role="row"><span>Campaign</span><span>Spend</span><span className="gap-h">Reported ROAS <i className="dot r" /> vs real POAS <i className="dot p" /></span><span>Action</span></div>
+              {rows.map((c, i) => (
+                <div className={'crow ' + c.status.toLowerCase()} role="row" key={c.name + tab + sort} style={{ '--i': i }}>
+                  <span className="cname"><i className={'ch ' + c.ch}>{c.ch === 'meta' ? 'M' : 'G'}</i>
+                    <span className="cn"><b>{c.name}</b><span className="share"><span style={{ width: c.share * 100 / 0.34 * 0.9 + '%' }} /></span></span>
+                  </span>
+                  <span className="cspend"><Counter value={C.demo.spend * c.share} fmt={fmt} /><small>{Math.round(c.share * 100)}% of spend</small></span>
+                  <span className="bell-cell">
+                    <span className="db" style={{ '--p': pct(c.poas) + '%', '--r': pct(c.roas) + '%' }}>
+                      <span className="be" title="Break-even (1x)" />
+                      <span className="seg" />
+                      <span className="pt p"><em>{c.poas.toFixed(1)}x</em></span>
+                      <span className="pt r"><em>{c.roas.toFixed(1)}x</em></span>
+                    </span>
+                  </span>
+                  <span><em className={'st ' + c.status.toLowerCase()}>{c.status === 'Scale' ? '↑ ' : c.status === 'Cut' ? '✕ ' : '⟳ '}{c.status}</em></span>
+                  <span className="why">{c.why}</span>
                 </div>
               ))}
             </div>
+            <div className="tfoot"><span>Profit gap = what ROAS claims minus what you actually keep.</span><span className="muted">Break-even line at 1x POAS</span></div>
           </div>
         </div>
         <div className="float-chip c1"><span className="bell">!</span><div><b>New leak found</b><small>Brand search is taking credit for returning buyers</small></div></div>

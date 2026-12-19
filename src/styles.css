@@ -783,3 +783,72 @@ html.cta-hot .mark .mark-water { transform: translateY(-46px) }
 .logo .mark { transition: transform .5s var(--ease) }
 .logo:hover .mark { transform: translateY(-2px) rotate(-4deg) }
 @media (prefers-reduced-motion: reduce) { .mark .mark-water { transition: none } }
+
+/* ===== Hero headline: footer-giant treatment (fading burgundy gradient type) ===== */
+.hero h1 { letter-spacing: -.055em; font-weight: 800; transition: letter-spacing .9s var(--ease) }
+.hero h1:hover { letter-spacing: -.035em }
+.hero h1 .w {
+  color: transparent;
+  background: linear-gradient(180deg, #0E0E10 0%, #0E0E10 42%, #8E1B3A 100%);
+  -webkit-background-clip: text; background-clip: text;
+  padding-bottom: .06em; transition: transform .45s var(--ease), background-position .5s var(--ease);
+  background-size: 100% 220%; background-position: 0 0;
+}
+.hero h1 .line + .line .w:not(.serif) { background-image: linear-gradient(180deg, #2A1018 0%, #8E1B3A 55%, rgba(142,27,58,.35) 100%) }
+.hero h1 .w:hover { color: transparent; background-position: 0 100% }
+.hero h1 .w.serif { color: transparent; background-image: linear-gradient(180deg, #B8475F, #8E1B3A 60%, #5A0F24); padding-right: .08em }
+.hero h1 .w.serif:hover { color: transparent }
+/* echo: a faint giant ghost of the first line behind the headline */
+.hero-inner { position: relative }
+.hero-inner::before {
+  content: "ROAS"; position: absolute; left: 50%; top: 120px; translate: -50% 0; z-index: -1; pointer-events: none;
+  font-family: var(--display); font-weight: 800; letter-spacing: -.06em; line-height: .8; font-size: clamp(140px, 30vw, 440px);
+  color: transparent; background: linear-gradient(180deg, rgba(142,27,58,.13), rgba(142,27,58,0) 80%);
+  -webkit-background-clip: text; background-clip: text; transition: letter-spacing .9s var(--ease)
+}
+.hero-inner:hover::before { letter-spacing: -.035em }
+
+/* ===== Campaign table v2 ===== */
+.table-tile .tile-head { align-items: center }
+.sort-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: #F1EEEC; gap: 2px }
+.sort-seg button { all: unset; cursor: pointer; font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 999px; color: #6E6870; transition: background .25s, color .25s }
+.sort-seg button.on { background: #0E0E10; color: #fff }
+.table-tile .crow { grid-template-columns: 2fr 1fr 2.1fr .8fr; row-gap: 0; padding: 12px 10px; position: relative; animation: rowIn .55s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms) }
+@keyframes rowIn { from { opacity: 0; transform: translateY(10px) } }
+.table-tile .crow.head { animation: none }
+.table-tile .crow:not(.head)::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: #DAD5D2; transition: top .3s, bottom .3s }
+.table-tile .crow.scale::before { background: #0E0E10 } .table-tile .crow.fix::before { background: #B8475F } .table-tile .crow.cut::before { background: #8E1B3A }
+.table-tile .crow:not(.head):hover { background: #FAF6F5 }
+.table-tile .crow:not(.head):hover::before { top: 8px; bottom: 8px }
+.cn { display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.cn b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.share { display: block; height: 3px; border-radius: 3px; background: #EEEAE8; width: 100%; max-width: 150px; overflow: hidden }
+.share span { display: block; height: 100%; background: #0E0E10; border-radius: 3px; animation: grow .9s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms + .15s); transform-origin: left }
+@keyframes grow { from { transform: scaleX(0) } }
+.cspend { display: flex; flex-direction: column; gap: 2px; font-weight: 600; color: #0E0E10 !important }
+.cspend small { font-size: 11px; font-weight: 500; color: #8A8389 }
+.gap-h { display: inline-flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0 }
+.gap-h .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block }
+.dot.r { background: #C9C2C6 } .dot.p { background: #8E1B3A }
+.bell-cell { padding: 14px 18px 4px 6px }
+.db { position: relative; display: block; height: 6px; border-radius: 6px; background: repeating-linear-gradient(90deg, #EEEAE8 0 1px, transparent 1px 10%) , #F6F3F2 }
+.db .be { position: absolute; left: 10%; top: -7px; bottom: -7px; width: 0; border-left: 1.5px dashed #8E1B3A; opacity: .55 }
+.db .seg { position: absolute; top: 1px; bottom: 1px; left: var(--p); width: calc(var(--r) - var(--p)); border-radius: 4px; background: linear-gradient(90deg, #8E1B3A, #C9C2C6); transform-origin: right; animation: grow .9s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms + .2s); opacity: .55 }
+.db .pt { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(14,14,16,.25); transition: transform .3s var(--ease) }
+.db .pt.r { left: var(--r); background: #C9C2C6 }
+.db .pt.p { left: var(--p); background: #8E1B3A }
+.db .pt em { position: absolute; bottom: 14px; left: 50%; translate: -50% 0; font-style: normal; font-size: 10.5px; font-weight: 700; white-space: nowrap; color: #6E6870 }
+.db .pt.p em { color: #8E1B3A; bottom: auto; top: 14px }
+.crow:hover .db .pt { transform: scale(1.25) }
+.table-tile .crow .why { grid-column: 1 / -1; display: block; font-size: 12.5px; color: #5B5359 !important; max-height: 0; opacity: 0; overflow: hidden; padding-left: 32px; transition: max-height .4s var(--ease), opacity .3s, margin .4s var(--ease) }
+.table-tile .crow:hover .why { max-height: 40px; opacity: 1; margin-top: 8px }
+.table-tile .crow .why::before { content: "Why: "; font-weight: 700; color: #8E1B3A }
+.st.scale { background: #0E0E10; color: #fff } .st.fix { background: #F6E4E9; color: #8E1B3A } .st.cut { background: #8E1B3A; color: #fff }
+.tfoot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; padding: 12px 10px 2px; border-top: 1px dashed #E4DFDD; font-size: 12px; color: #6E6870 }
+@media (max-width: 760px) {
+  .table-tile .crow { grid-template-columns: 1.6fr 1.6fr }
+  .table-tile .crow > :nth-child(2), .table-tile .crow > :nth-child(4) { display: none }
+  .table-tile .crow > :nth-child(3) { display: block }
+  .gap-h { font-size: 10px }
+  .hero-inner::before { top: 60px }
+}
