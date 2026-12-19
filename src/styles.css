@@ -665,3 +665,40 @@ footer .foot-links a:hover::before { width: 6px; margin-right: 8px }
 .step .when { display: block; margin-bottom: 6px }
 .diff .no { display: flex; width: fit-content }
 .card.full h3 { display: inline-block }
+
+/* ---------- Currency picker in the contact form ---------- */
+.cur-switch .cur-pill { display: none }
+.cur-switch button.on { background: #fff; box-shadow: var(--shadow-sm); animation: pop .35s var(--ease) }
+@keyframes pop { 0% { transform: scale(.85) } 100% { transform: scale(1) } }
+form fieldset { border: 0; min-width: 0 }
+form legend { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 10px; padding: 0 }
+form legend span { font-weight: 500; color: var(--wine); margin-left: 4px }
+.cur-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; perspective: 600px }
+.cur-card {
+  position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left;
+  padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line-2); background: #fff; cursor: pointer; font-family: inherit;
+  transition: border-color .25s, background .35s, transform .45s var(--ease), box-shadow .3s; transform-style: preserve-3d;
+}
+.cur-card .sym { grid-row: span 2; min-width: 34px; height: 34px; padding: 0 6px; border-radius: 10px; background: var(--paper-2); display: grid; place-items: center; font: 700 14px var(--display); color: var(--ink); transition: background .35s, color .35s, transform .5s var(--ease) }
+.cur-card .code { font: 700 13.5px var(--display); color: var(--ink); letter-spacing: .02em }
+.cur-card .reg { font-size: 11.5px; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.cur-card:hover { border-color: var(--wine); transform: translateY(-2px); box-shadow: var(--shadow-sm) }
+.cur-card:hover .sym { transform: rotateY(180deg) }
+.cur-card.on { background: #0E0E10; border-color: #0E0E10; box-shadow: 0 10px 24px -10px rgba(142,27,58,.6); animation: cardflip .55s var(--ease) }
+.cur-card.on .sym { background: var(--wine); color: #fff }
+.cur-card.on .code { color: #fff } .cur-card.on .reg { color: rgba(255,255,255,.6) }
+.cur-card.on::after { content: ""; position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #E7A9B9; box-shadow: 0 0 0 4px rgba(231,169,185,.2) }
+@keyframes cardflip { 0% { transform: rotateX(70deg) } 100% { transform: rotateX(0) } }
+.bands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px }
+.band { padding: 11px 8px; border-radius: 12px; border: 1px solid var(--line-2); background: #fff; font: 600 13.5px var(--display); color: var(--ink-2); cursor: pointer; transition: all .3s var(--ease); animation: bandin .5s var(--ease) both; animation-delay: calc(var(--i) * 60ms) }
+.band:hover { border-color: var(--wine); color: var(--wine) }
+.band.on { background: var(--wine); border-color: var(--wine); color: #fff; box-shadow: 0 8px 20px -10px rgba(142,27,58,.8) }
+@keyframes bandin { from { opacity: 0; transform: translateY(8px) scale(.96) } to { opacity: 1; transform: none } }
+@media (max-width: 760px) {
+  .cur-cards { grid-template-columns: repeat(2, 1fr) }
+  .bands { grid-template-columns: repeat(2, 1fr) }
+}
+@media (prefers-reduced-motion: reduce) { .cur-card.on, .band { animation: none } }
+.cur-card { grid-template-columns: 1fr; grid-template-rows: auto auto auto; justify-items: center; text-align: center; row-gap: 4px; padding: 12px 6px 10px }
+.cur-card .sym { grid-row: auto; margin-bottom: 2px }
+.cur-card .reg { max-width: 100% }
