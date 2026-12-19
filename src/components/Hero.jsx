@@ -1,6 +1,6 @@
 import Icon from './Icon.jsx'
 import Dashboard from './Dashboard.jsx'
-import { tickerItems } from '../content.js'
+import LeakRoller from './LeakRoller.jsx'
 
 // Splits text into hoverable words.
 const W = ({ t }) => t.split(' ').map((w, i, a) => <span key={i}><span className="w">{w}</span>{i < a.length - 1 ? ' ' : ''}</span>)
@@ -35,18 +35,7 @@ export default function Hero() {
         </div>
       </div>
     </section>
-    <section className="ticker-sec" aria-hidden="true">
-      <div className="tape tape-a">
-        <div className="tape-track">
-          {[...tickerItems, ...tickerItems].map((t, i) => <span key={i} className={i % 2 ? 'outline' : ''}>{t}</span>)}
-        </div>
-      </div>
-      <div className="tape tape-b">
-        <div className="tape-track rev">
-          {[...tickerItems.slice().reverse(), ...tickerItems.slice().reverse()].map((t, i) => <span key={i} className={i % 2 ? '' : 'outline'}>{t}</span>)}
-        </div>
-      </div>
-    </section>
+    <LeakRoller />
     </>
   )
 }
