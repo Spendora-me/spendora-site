@@ -9,7 +9,7 @@ export const CONTACT_EMAIL = 'growth@spendora.me'
 // ===== Analytics (Cloudflare Web Analytics, free, no cookies) =====
 // Paste the token from Cloudflare dashboard > Analytics & Logs > Web Analytics > Add site
 // (the value of "token" in the snippet it shows). While empty, no analytics load.
-export const CF_ANALYTICS_TOKEN = ''
+export const CF_ANALYTICS_TOKEN = 'd1a520a7b844434a8f6a18014e95f93c'
 
 // ===== Contact form backend (Formspree) =====
 // Paste the form id from https://formspree.io (the part after /f/, e.g. "xyzabcd").
