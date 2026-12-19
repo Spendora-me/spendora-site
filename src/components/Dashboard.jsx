@@ -73,23 +73,9 @@ function Chart({ tab, data }) {
 
 export default function Dashboard() {
   const { cur, setCur, pinned } = useCurrency()
-  const [demoCur, setDemoCur] = useState(cur)
   const [tab, setTab] = useState('all')
-  const [visible, setVisible] = useState(false)
-  const shown = pinned ? cur : demoCur
+  const shown = cur
   const ref = useRef(null)
-
-  // Auto-cycle the currency until the visitor picks one, only while on screen.
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.3 })
-    io.observe(ref.current)
-    return () => io.disconnect()
-  }, [])
-  useEffect(() => {
-    if (pinned || !visible) return
-    const t = setInterval(() => setDemoCur((c) => CURRENCY_ORDER[(CURRENCY_ORDER.indexOf(c) + 1) % CURRENCY_ORDER.length]), 3200)
-    return () => clearInterval(t)
-  }, [pinned, visible])
 
   const C = CURRENCIES[shown], T = TABS[tab]
   const leaks = C.demo.leaks.map((x, i) => x * T.leakShare[i])

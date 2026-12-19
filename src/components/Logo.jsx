@@ -1,8 +1,11 @@
-// Provisional wordmark (logo round 3, concept A: the "o" is an audit lens with a drop).
+import Mark from './Mark.jsx'
+
+// Spendora split-S icon + wordmark.
 export default function Logo() {
   return (
     <a href="#top" className="logo" aria-label="Spendora home">
-      spend<span className="o" aria-hidden="true" />ra
+      <Mark size={34} />
+      <span className="logo-word">spendora</span>
     </a>
   )
 }

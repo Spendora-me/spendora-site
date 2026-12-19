@@ -14,21 +14,13 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppButton from './components/WhatsAppButton.jsx'
 import Cursor from './components/Cursor.jsx'
-
-// Starting currency from the browser's language/region; visitors can switch any time.
-function detectCurrency() {
-  const langs = (navigator.languages || [navigator.language || 'en-US']).join(',')
-  if (/-IN\b|^hi|,hi/.test(langs)) return 'INR'
-  if (/-GB\b/.test(langs)) return 'GBP'
-  if (/-(DE|FR|ES|IT|NL|IE|AT|BE|PT|FI|GR)\b|^(de|fr|es|it|nl|pt|fi)\b/.test(langs)) return 'EUR'
-  if (/-US\b/.test(langs)) return 'USD'
-  return 'USD'
-}
+import useCtaHot from './hooks/useCtaHot.js'
 
 export default function App() {
   useReveal()
+  useCtaHot()
   const [plan, setPlan] = useState('Profit Leak Audit')
-  const [cur, setCurState] = useState(detectCurrency)
+  const [cur, setCurState] = useState('INR') // default ₹; switches only when a visitor picks another
   const [pinned, setPinned] = useState(false)
   const setCur = useCallback((k, pin) => { setCurState(k); if (pin) setPinned(true) }, [])
   return (
