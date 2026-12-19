@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="foot">
           <div><Logo /><p>Ad-spend audits that measure profit, not just ROAS. For D2C brands on Meta and Google.</p></div>
           <div className="foot-links">
-            <div><h4>Explore</h4><a href="#leaks">What we find</a><a href="#calculator">ROAS check</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+            <div><h4>Explore</h4><a href="#leaks">What we find</a><a href="#calculator">ROAS check</a><a href="/sample-audit/">Sample audit</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
             <div><h4>Contact</h4><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><a href="#contact">Request an audit</a></div>
           </div>
         </div>

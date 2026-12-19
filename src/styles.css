@@ -855,3 +855,73 @@ html.cta-hot .mark .mark-water { transform: translateY(-46px) }
 
 /* ===== Stronger ROAS ghost word ===== */
 .hero-inner::before { background: linear-gradient(180deg, rgba(142,27,58,.26) 0%, rgba(142,27,58,.13) 55%, rgba(142,27,58,0) 92%); -webkit-background-clip: text; background-clip: text }
+
+/* ===== Sample audit link ===== */
+.sample-link { display: inline-flex; gap: 6px; margin-top: 18px; font-size: 14.5px; font-weight: 600; color: var(--wine); text-decoration: none; border-bottom: 1px solid rgba(142,27,58,.3); padding-bottom: 2px; transition: gap .3s var(--ease), border-color .3s }
+.sample-link:hover { gap: 12px; border-color: var(--wine) }
+.price-note a { color: var(--wine); font-weight: 600; text-decoration: none; white-space: nowrap }
+
+/* ===== Sample audit page ===== */
+.sa { min-height: 100vh; background: #EFEBE9; padding: 0 20px 80px }
+.sa-bar { max-width: 920px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 0; flex-wrap: wrap }
+.sa-back { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px }
+.sa-actions { display: flex; gap: 10px }
+.sa-doc { position: relative; max-width: 920px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 56px 60px; box-shadow: 0 30px 80px -30px rgba(14,14,16,.25); color: #3A353A }
+.sa-stamp { position: absolute; top: 22px; right: 24px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--wine); border: 1.5px dashed rgba(142,27,58,.45); padding: 6px 10px; border-radius: 8px; transform: rotate(2deg) }
+.sa-head { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid #EEE7E8; margin-bottom: 36px; flex-wrap: wrap }
+.sa-brand { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.045em; color: var(--ink) }
+.sa-meta { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #6E6870; text-align: right; margin-top: 28px }
+.sa-meta b { color: var(--ink); font-size: 15px }
+.sa h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -.045em; line-height: 1.02; font-weight: 800; margin: 0 0 16px }
+.sa h1 .serif { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--wine); letter-spacing: -.02em }
+.sa-lead { font-size: 17px; max-width: 680px; margin: 0 0 32px }
+.sa-lead b { color: var(--wine) }
+.sa-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 44px }
+.sa-kpi { border: 1px solid #EEE7E8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px }
+.sa-kpi small { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #8A8389 }
+.sa-kpi b { font-family: var(--display); font-size: 30px; letter-spacing: -.04em; color: var(--ink) }
+.sa-kpi span { font-size: 12.5px; color: #6E6870 }
+.sa-kpi.bad { background: #FBF2F4; border-color: #F0D9DF } .sa-kpi.bad b { color: var(--wine) }
+.sa-sec { margin-bottom: 44px }
+.sa h2 { font-size: 22px; letter-spacing: -.03em; display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px }
+.sa h2 em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--wine); letter-spacing: .08em }
+.sa-leaks { display: flex; flex-direction: column; gap: 10px }
+.sa-leak { display: grid; grid-template-columns: 34px 1fr auto; gap: 14px; align-items: start; padding: 16px; border: 1px solid #EEE7E8; border-radius: 14px; transition: border-color .25s, transform .25s var(--ease) }
+.sa-leak:hover { border-color: #E2C3CB; transform: translateX(3px) }
+.sa-leak .n { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px }
+.sa-leak .top { display: flex; justify-content: space-between; gap: 12px }
+.sa-leak .top b { color: var(--ink) }
+.sa-leak .amt { font-weight: 700; color: var(--wine); font-variant-numeric: tabular-nums; white-space: nowrap }
+.sa-leak .bar { height: 5px; border-radius: 5px; background: #F3EEEF; margin: 10px 0; overflow: hidden }
+.sa-leak .bar span { display: block; height: 100%; background: linear-gradient(90deg, #8E1B3A, #B8475F); border-radius: 5px }
+.sa-leak p { margin: 0; font-size: 14px }
+.sa-leak .lbl { font-weight: 700; color: var(--ink) }
+.conf { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap }
+.conf.high { background: var(--ink); color: #fff } .conf.medium { background: #F6E4E9; color: var(--wine) } .conf.low { background: #F1EEEC; color: #6E6870 }
+.sa-table { font-size: 14px; border: 1px solid #EEE7E8; border-radius: 14px; overflow: hidden }
+.sa-table .r { display: grid; grid-template-columns: 2fr 1fr 1fr .8fr .8fr .9fr; gap: 10px; padding: 12px 16px; border-top: 1px solid #F3EEEF; align-items: center; font-variant-numeric: tabular-nums }
+.sa-table .r.h { border-top: 0; background: #FAF7F7; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #8A8389 }
+.sa-table .r span:first-child { color: var(--ink); font-weight: 600 }
+.sa-plan { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; counter-reset: w }
+.sa-plan li { border-radius: 14px; padding: 18px; background: #FAF7F7; display: flex; flex-direction: column; gap: 6px; font-size: 14px }
+.sa-plan li b { color: var(--wine); font-size: 13px; text-transform: uppercase; letter-spacing: .06em }
+.sa-method p { font-size: 14.5px; margin: 0 }
+.sa-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 24px; border-top: 1px solid #EEE7E8; font-size: 13px; color: #6E6870; flex-wrap: wrap }
+@media (max-width: 760px) {
+  .sa-doc { padding: 20px 20px 28px }
+  .sa-stamp { position: static; display: inline-block; margin-bottom: 18px; transform: none }
+  .sa-meta { text-align: left; margin-top: 0 }
+  .sa-kpis { grid-template-columns: 1fr 1fr }
+  .sa-plan { grid-template-columns: 1fr }
+  .sa-table .r { grid-template-columns: 1.6fr .8fr .8fr .9fr }
+  .sa-table .r > :nth-child(2), .sa-table .r > :nth-child(3) { display: none }
+  .sa-leak { grid-template-columns: 30px 1fr }
+  .sa-leak .conf { grid-column: 2; justify-self: start }
+}
+@media print {
+  .no-print { display: none !important }
+  .sa { background: #fff; padding: 0 }
+  .sa-doc { box-shadow: none; padding: 0; max-width: none }
+  .sa-sec { break-inside: avoid }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+}

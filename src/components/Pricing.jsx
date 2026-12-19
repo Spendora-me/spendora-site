@@ -24,7 +24,7 @@ export default function Pricing({ onPick }) {
             </div>
           ))}
         </div>
-        <p className="price-note reveal">Prices shown in Indian rupees. Selling in the US, UK or Europe? Ask us for a quote in your currency.</p>
+        <p className="price-note reveal">Prices shown in Indian rupees. Selling in the US, UK or Europe? Ask us for a quote in your currency. <a href="/sample-audit/">See what an audit report looks like →</a></p>
       </div>
     </section>
   )

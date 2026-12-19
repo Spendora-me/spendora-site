@@ -22,6 +22,7 @@ export default function Hero() {
             <a href="#contact" className="btn btn-dark">Request a Profit Leak Audit <span className="arrow"><Icon name="arrow" size={14} stroke={2.2} /></span></a>
             <a href="#calculator" className="btn btn-light" data-cursor="Try it">Check your real ROAS</a>
           </div>
+          <a href="/sample-audit/" className="sample-link reveal" style={{ '--d': '.28s' }}>See a sample audit report <span aria-hidden="true">→</span></a>
           <div className="hero-trust reveal" style={{ '--d': '.32s' }}>
             <span><Icon name="lock" size={16} />Read-only access</span>
             <span><Icon name="check" size={16} stroke={2.4} />Your team keeps running the ads</span>

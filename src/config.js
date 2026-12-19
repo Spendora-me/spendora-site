@@ -5,3 +5,13 @@ export const WHATSAPP_NUMBER = ''
 export const WHATSAPP_TEXT = "Hi Spendora, I'd like to know more about the Profit Leak Audit."
 
 export const CONTACT_EMAIL = 'growth@spendora.me'
+
+// ===== Analytics (Cloudflare Web Analytics, free, no cookies) =====
+// Paste the token from Cloudflare dashboard > Analytics & Logs > Web Analytics > Add site
+// (the value of "token" in the snippet it shows). While empty, no analytics load.
+export const CF_ANALYTICS_TOKEN = ''
+
+// ===== Contact form backend (Formspree) =====
+// Paste the form id from https://formspree.io (the part after /f/, e.g. "xyzabcd").
+// While empty, the form falls back to opening a prefilled email.
+export const FORMSPREE_ID = ''
