@@ -44,15 +44,15 @@ function Chart({ tab, data }) {
     <div className="chart-area" ref={ref} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
       <svg viewBox={`0 0 ${W} ${H + 5}`} preserveAspectRatio="none" key={tab}>
         <defs>
-          <linearGradient id="gt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#0E9F8E" stopOpacity=".2" /><stop offset="1" stopColor="#0E9F8E" stopOpacity="0" /></linearGradient>
-          <linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#F59E0B" stopOpacity=".16" /><stop offset="1" stopColor="#F59E0B" stopOpacity="0" /></linearGradient>
+          <linearGradient id="gt" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#1C1C1E" stopOpacity=".2" /><stop offset="1" stopColor="#1C1C1E" stopOpacity="0" /></linearGradient>
+          <linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#8E1B3A" stopOpacity=".16" /><stop offset="1" stopColor="#8E1B3A" stopOpacity="0" /></linearGradient>
         </defs>
-        {[0, 1, 2, 3].map((g) => <line key={g} x1="0" x2={W} y1={12 + g * 47} y2={12 + g * 47} stroke="rgba(22,35,58,.06)" />)}
-        <line x1="0" x2={W} y1={pt(1, 0, 2)[1]} y2={pt(1, 0, 2)[1]} stroke="#B45309" strokeDasharray="4 5" strokeOpacity=".45" vectorEffect="non-scaling-stroke" />
+        {[0, 1, 2, 3].map((g) => <line key={g} x1="0" x2={W} y1={12 + g * 47} y2={12 + g * 47} stroke="rgba(20,20,22,.06)" />)}
+        <line x1="0" x2={W} y1={pt(1, 0, 2)[1]} y2={pt(1, 0, 2)[1]} stroke="#7A1430" strokeDasharray="4 5" strokeOpacity=".45" vectorEffect="non-scaling-stroke" />
         <path className="area" d={toPath(data.roas) + ` L${W},${H + 5} L0,${H + 5} Z`} fill="url(#gt)" />
         <path className="area" d={toPath(data.poas) + ` L${W},${H + 5} L0,${H + 5} Z`} fill="url(#ga)" />
-        <path className="draw" pathLength="1" d={toPath(data.roas)} fill="none" stroke="#0E9F8E" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-        <path className="draw d2" pathLength="1" d={toPath(data.poas)} fill="none" stroke="#F59E0B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        <path className="draw" pathLength="1" d={toPath(data.roas)} fill="none" stroke="#1C1C1E" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        <path className="draw d2" pathLength="1" d={toPath(data.poas)} fill="none" stroke="#8E1B3A" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       </svg>
       <span className="be-label">Break-even (1.0x)</span>
       {hover !== null && (
@@ -118,7 +118,7 @@ export default function Dashboard() {
             <div className="toolbar-right"><span className="range">Last 12 weeks</span><CurrencySwitch /></div>
           </div>
           <div className="kpis">
-            <div className="tile kpi"><div className="lbl">Ad spend / mo</div><div className="v" key={shown}><Counter value={spend} fmt={fmt} /></div><Spark data={T.roas.map((x, i) => x + i * 0.1)} color="#5B6B7F" /></div>
+            <div className="tile kpi"><div className="lbl">Ad spend / mo</div><div className="v" key={shown}><Counter value={spend} fmt={fmt} /></div><Spark data={T.roas.map((x, i) => x + i * 0.1)} color="#6E6870" /></div>
             <div className="tile kpi"><div className="lbl">Reported ROAS</div><div className="v"><Counter value={roas} fmt={(x) => x.toFixed(1) + 'x'} /></div><div className="d up">▲ Looks great</div></div>
             <div className="tile kpi bad"><div className="lbl">Real POAS</div><div className="v"><Counter value={poas} fmt={(x) => x.toFixed(2) + 'x'} /></div><div className="d down">▼ Below break-even</div></div>
             <div className="tile kpi leak"><div className="lbl">Leaking / mo</div><div className="v" key={shown + 'l'}><Counter value={leakTotal} fmt={fmt} /></div><div className="d down">3 sources found</div></div>

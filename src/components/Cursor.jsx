@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 // Cursor follower: a small dot that tracks the pointer exactly and a ring that trails it.
 // The ring grows over links/buttons, shows a label over [data-cursor] elements, and
 // is disabled on touch devices and for visitors who prefer reduced motion.
-// The system cursor stays visible, so nothing about clicking changes.
+// The system cursor is hidden (html.has-cursor); the dot marks the exact click point.
 export default function Cursor() {
   const dot = useRef(null), ring = useRef(null), label = useRef(null)
   useEffect(() => {
@@ -22,6 +22,10 @@ export default function Cursor() {
       const lbl = t && t.getAttribute('data-cursor')
       r.classList.toggle('labelled', !!lbl)
       label.current.textContent = lbl || ''
+      const txt = !t && e.target.closest('h1, h2, h3, p, li, .val, .v, .amt, .giant, .ticker span')
+      r.classList.toggle('blend', !!txt)
+      const dark = !!(e.target.closest('.cta-box, footer') && !e.target.closest('form'))
+      r.classList.toggle('on-dark', dark); dot.current.classList.toggle('on-dark', dark)
       r.classList.add('on'); dot.current.classList.add('on')
       kick()
     }
