@@ -12,7 +12,7 @@ export default function Pricing({ onPick }) {
         </div>
         <div className="price-grid">
           {plans.map((p, i) => (
-            <div className={'price reveal' + (p.featured ? ' featured' : '')} key={p.name} style={{ '--d': `${i * 0.08}s` }}>
+            <div data-tilt className={'price reveal' + (p.featured ? ' featured' : '')} key={p.name} style={{ '--d': `${i * 0.08}s` }}>
               {p.badge && <span className="badge">{p.badge}</span>}
               <h3>{p.label || p.name}</h3>
               <div className="amt">{p.price} <small>{p.unit}</small></div>
@@ -24,6 +24,7 @@ export default function Pricing({ onPick }) {
             </div>
           ))}
         </div>
+        <p className="price-note reveal">Prices shown in Indian rupees. Selling in the US, UK or Europe? Ask us for a quote in your currency.</p>
       </div>
     </section>
   )

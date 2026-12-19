@@ -25,7 +25,7 @@ function RtoViz() {
       {Array.from({ length: 48 }).map((_, i) => {
         const x = 20 + (i % 12) * 19, y = 40 + Math.floor(i / 12) * 26
         const bad = [3, 7, 14, 15, 22, 27, 30, 38, 41, 44].includes(i)
-        return <circle key={i} cx={x} cy={y} r="6" fill={bad ? '#F59E0B' : '#0E9F8E'} fillOpacity={bad ? .9 : .22} />
+        return <circle key={i} style={{ "--i": i }} cx={x} cy={y} r="6" fill={bad ? '#F59E0B' : '#0E9F8E'} fillOpacity={bad ? .9 : .22} />
       })}
     </svg>
   )
@@ -37,7 +37,7 @@ function RepeatViz() {
     <svg className="viz" viewBox="0 0 420 120" fill="none" aria-hidden="true">
       <rect x="0" y="20" width="120" height="80" rx="14" fill="#fff" stroke="rgba(22,35,58,.1)" />
       <text x="60" y="55" textAnchor="middle" fontSize="12" fill="#5B6B7F" fontFamily="Inter">Returning buyer</text>
-      <text x="60" y="76" textAnchor="middle" fontSize="15" fontWeight="700" fill="#16233A" fontFamily="Inter Tight">₹1,800 order</text>
+      <text x="60" y="76" textAnchor="middle" fontSize="15" fontWeight="700" fill="#16233A" fontFamily="Inter Tight">1,800 order</text>
       <path d="M124 60 C 180 60, 200 30, 250 30" stroke="#0E9F8E" strokeWidth="2" strokeDasharray="4 5" />
       <path d="M124 60 C 180 60, 200 90, 250 90" stroke="#F59E0B" strokeWidth="2" strokeDasharray="4 5" />
       <rect x="254" y="12" width="166" height="38" rx="10" fill="#E3F3F0" />

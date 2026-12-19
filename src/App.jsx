@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useReveal } from './hooks/useReveal.js'
+import { CurrencyContext } from './currency.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Rules from './components/Rules.jsx'
@@ -12,13 +13,27 @@ import Faq from './components/Faq.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppButton from './components/WhatsAppButton.jsx'
+import Cursor from './components/Cursor.jsx'
+
+// Starting currency from the browser's language/region; visitors can switch any time.
+function detectCurrency() {
+  const langs = (navigator.languages || [navigator.language || 'en-US']).join(',')
+  if (/-IN\b|^hi|,hi/.test(langs)) return 'INR'
+  if (/-GB\b/.test(langs)) return 'GBP'
+  if (/-(DE|FR|ES|IT|NL|IE|AT|BE|PT|FI|GR)\b|^(de|fr|es|it|nl|pt|fi)\b/.test(langs)) return 'EUR'
+  if (/-US\b/.test(langs)) return 'USD'
+  return 'USD'
+}
 
 export default function App() {
   useReveal()
-  // Pricing buttons preselect the plan in the contact form.
   const [plan, setPlan] = useState('Profit Leak Audit')
+  const [cur, setCurState] = useState(detectCurrency)
+  const [pinned, setPinned] = useState(false)
+  const setCur = useCallback((k, pin) => { setCurState(k); if (pin) setPinned(true) }, [])
   return (
-    <>
+    <CurrencyContext.Provider value={{ cur, setCur, pinned }}>
+      <Cursor />
       <Header />
       <main>
         <Hero />
@@ -33,6 +48,6 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
-    </>
+    </CurrencyContext.Provider>
   )
 }

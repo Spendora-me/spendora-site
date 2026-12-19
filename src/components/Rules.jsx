@@ -10,7 +10,7 @@ export default function Rules() {
             <Eyebrow n="01">How we're different</Eyebrow>
             <h2>We audit the spend. We don't take a <span className="serif">cut</span> of it.</h2>
           </div>
-          <p className="reveal" style={{ '--d': '.1s' }}>Most ad partners are paid more when you spend more. We're paid to find the rupees you shouldn't be spending.</p>
+          <p className="reveal" style={{ '--d': '.1s' }}>Most ad partners are paid more when you spend more. We're paid to find the money you shouldn't be spending.</p>
         </div>
         <div className="diff-grid">
           {rules.map((r, i) => (
