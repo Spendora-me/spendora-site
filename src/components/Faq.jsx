@@ -1,15 +1,16 @@
-import Kicker from './Kicker.jsx'
-import { faqs } from '../content.js'
+import Eyebrow from './Eyebrow.jsx'
+import { faqs, CONTACT_HINT } from '../content.js'
 
 export default function Faq() {
   return (
-    <section id="faq" style={{ paddingTop: 0 }}>
-      <div className="wrap">
+    <section id="faq" style={{ paddingTop: 40 }}>
+      <div className="wrap faq-grid">
         <div className="section-head reveal">
-          <Kicker>FAQ</Kicker>
-          <h2>Questions brands ask us</h2>
+          <Eyebrow n="07">FAQ</Eyebrow>
+          <h2>Questions brands <span className="serif">ask</span> us</h2>
+          <p>{CONTACT_HINT}</p>
         </div>
-        <div className="faq">
+        <div className="faq reveal" style={{ '--d': '.1s' }}>
           {faqs.map((f) => (
             <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
           ))}

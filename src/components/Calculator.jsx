@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import Kicker from './Kicker.jsx'
+import Eyebrow from './Eyebrow.jsx'
 import { inr } from '../format.js'
 
 const fields = [
@@ -43,40 +43,51 @@ export default function Calculator() {
     verdict = `On these numbers the ads make about ${inr(out.profit)} a month. The audit shows which campaigns earn it and which ones eat into it.`
   }
 
+  const pct = (f) => `${((v[f.key] - f.min) / (f.max - f.min)) * 100}%`
+  const base = Math.max(out.rev, 1)
+  const rows = [
+    ['Revenue the platform reports', inr(out.rev), out.rev, 'var(--teal)'],
+    ['Revenue actually delivered', inr(out.delivered), out.delivered, 'var(--teal)'],
+    ['Product cost of delivered orders', '−' + inr(out.cogsCost), out.cogsCost, 'var(--amber)'],
+    ['Shipping, payment and RTO costs', '−' + inr(out.shipCost), out.shipCost, 'var(--amber)'],
+    ['Ad spend', '−' + inr(v.spend), v.spend, 'var(--amber)'],
+  ]
+
   return (
     <section id="calculator">
       <div className="wrap">
-        <div className="section-head reveal">
-          <Kicker>Two-minute check</Kicker>
-          <h2>What's your ROAS really worth?</h2>
+        <div className="section-head center reveal">
+          <Eyebrow n="03">Two-minute check</Eyebrow>
+          <h2>What's your ROAS <span className="serif">really</span> worth?</h2>
           <p>Move the sliders to match your business. This uses only the numbers you enter. It's simple arithmetic, not a prediction.</p>
         </div>
-        <div className="calc">
-          <div className="calc-inputs reveal">
+        <div className="calc-shell reveal">
+          <div className="calc-inputs">
             {fields.map((f) => (
               <div className="field" key={f.key}>
                 <label htmlFor={f.key}>{f.label} <output>{f.fmt(v[f.key])}</output></label>
-                <input type="range" id={f.key} min={f.min} max={f.max} step={f.step} value={v[f.key]}
+                <input type="range" id={f.key} min={f.min} max={f.max} step={f.step} value={v[f.key]} style={{ '--p': pct(f) }}
                   onChange={(e) => setV({ ...v, [f.key]: +e.target.value })} />
                 {f.hint && <small>{f.hint}</small>}
               </div>
             ))}
           </div>
-          <div className="calc-out reveal" aria-live="polite">
-            <div className="out-big">
+          <div className="calc-out" aria-live="polite">
+            <div className="compare">
               <div className="metric"><div className="lbl">ROAS you see</div><div className="val">{v.roas.toFixed(1)}x</div></div>
               <div className={'metric ' + (out.poas >= 1 ? 'good' : 'bad')}><div className="lbl">Profit per ₹1 of ads</div><div className="val">{out.poas.toFixed(2)}x</div></div>
             </div>
-            <div className="out-rows">
-              <div><span>Revenue the platform reports</span><b>{inr(out.rev)}</b></div>
-              <div><span>Revenue actually delivered</span><b>{inr(out.delivered)}</b></div>
-              <div><span>Product cost of delivered orders</span><b>−{inr(out.cogsCost)}</b></div>
-              <div><span>Shipping, payment and RTO costs</span><b>−{inr(out.shipCost)}</b></div>
-              <div><span>Ad spend</span><b>−{inr(v.spend)}</b></div>
-              <div><span><strong>Profit left after ads</strong></span><b>{inr(out.profit)}</b></div>
-              <div><span>Break-even ROAS for your numbers</span><b>{out.breakEven ? out.breakEven.toFixed(2) + 'x' : 'Not reachable'}</b></div>
+            <div className="waterfall">
+              {rows.map(([label, val, n, color]) => (
+                <div className="wf" key={label}>
+                  <span>{label}</span><b>{val}</b>
+                  <span className="track"><i style={{ width: `${Math.min(100, (n / base) * 100)}%`, background: color }} /></span>
+                </div>
+              ))}
+              <div className="wf total"><span>Profit left after ads</span><b style={{ color: out.profit < 0 ? 'var(--amber-text)' : 'var(--teal-text)' }}>{inr(out.profit)}</b></div>
+              <div className="wf"><span>Break-even ROAS for your numbers</span><b>{out.breakEven ? out.breakEven.toFixed(2) + 'x' : 'Not reachable'}</b></div>
             </div>
-            <div className={'verdict' + (warn ? ' warn' : '')}>{verdict}</div>
+            <div className={'verdict' + (warn ? ' warn' : '')}><span className="dot" />{verdict}</div>
             <p className="calc-note">Simplified on purpose: it excludes discounts, GST, packaging, staff and fixed costs, and assumes RTO stock is resold. A real audit works campaign by campaign with your actual data.</p>
           </div>
         </div>

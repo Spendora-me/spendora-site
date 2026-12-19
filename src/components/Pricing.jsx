@@ -1,23 +1,26 @@
-import Kicker from './Kicker.jsx'
+import Eyebrow from './Eyebrow.jsx'
+import Icon from './Icon.jsx'
 import { plans } from '../content.js'
 
 export default function Pricing({ onPick }) {
   return (
-    <section className="pricing" id="pricing">
+    <section id="pricing" style={{ paddingTop: 40 }}>
       <div className="wrap">
-        <div className="section-head reveal">
-          <Kicker>Pricing</Kicker>
-          <h2>Start small. Pay for what it finds.</h2>
+        <div className="section-head center reveal">
+          <Eyebrow n="05">Pricing</Eyebrow>
+          <h2>Start small. Pay for what it <span className="serif">finds.</span></h2>
         </div>
         <div className="price-grid">
-          {plans.map((p) => (
-            <div className={'price reveal' + (p.featured ? ' featured' : '')} key={p.name}>
+          {plans.map((p, i) => (
+            <div className={'price reveal' + (p.featured ? ' featured' : '')} key={p.name} style={{ '--d': `${i * 0.08}s` }}>
               {p.badge && <span className="badge">{p.badge}</span>}
               <h3>{p.label || p.name}</h3>
               <div className="amt">{p.price} <small>{p.unit}</small></div>
               <p className="sub">{p.sub}</p>
-              <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
-              <a href="#contact" className={'btn ' + (p.featured ? 'btn-primary' : 'btn-ghost')} onClick={() => onPick(p.name)}>{p.cta}</a>
+              <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              <a href="#contact" className={'btn ' + (p.featured ? 'btn-dark' : 'btn-light')} onClick={() => onPick(p.name)}>
+                {p.cta} <span className="arrow"><Icon name="arrow" size={14} stroke={2.2} /></span>
+              </a>
             </div>
           ))}
         </div>

@@ -14,6 +14,7 @@ export default function Footer() {
         </div>
         <div className="copy"><span>© {new Date().getFullYear()} Spendora. All rights reserved.</span><span>Not affiliated with Meta or Google.</span></div>
       </div>
+      <div className="giant" aria-hidden="true">spendora</div>
     </footer>
   )
 }

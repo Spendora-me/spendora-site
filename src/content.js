@@ -7,10 +7,11 @@ export const tickerItems = [
   "Retargeting people who'd buy anyway", 'Low-margin best-sellers',
 ]
 
+// Hero dashboard mock. Illustrative only, labelled as such on the page.
 export const heroReport = [
-  { title: 'Spend on low-margin SKUs', text: 'Campaigns scaling products that lose money after COGS and shipping', w: '72%' },
-  { title: 'RTO-heavy regions', text: 'COD orders from pincodes that mostly return to origin', w: '54%' },
-  { title: 'Ads on out-of-stock products', text: "Budget driving traffic to items you can't ship", w: '38%' },
+  { title: 'Spend on low-margin SKUs', amt: '₹1.1L', w: '78%' },
+  { title: 'RTO-heavy pincodes (COD)', amt: '₹82K', w: '58%' },
+  { title: 'Ads on out-of-stock items', amt: '₹46K', w: '33%' },
 ]
 
 export const rules = [
@@ -71,3 +72,5 @@ export const faqs = [
   { q: "What's POAS?", a: 'Profit on ad spend: profit left after product costs, shipping, payment fees and returns, divided by ad spend. A POAS above 1 means the ads paid for themselves.' },
   { q: 'How do we get started?', a: "Fill in the form below. We'll reply to set up a short call, then share the list of exports and access we need." },
 ]
+
+export const CONTACT_HINT = "Can't find your answer? Ask us in the form below."
