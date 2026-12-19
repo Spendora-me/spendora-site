@@ -35,10 +35,15 @@ export default function Hero() {
         </div>
       </div>
     </section>
-    <section className="ticker-sec">
-      <div className="ticker" aria-hidden="true">
-        <div className="ticker-track">
-          {[...tickerItems, ...tickerItems].map((s, i) => <span key={i}>{s}</span>)}
+    <section className="ticker-sec" aria-hidden="true">
+      <div className="tape tape-a">
+        <div className="tape-track">
+          {[...tickerItems, ...tickerItems].map((t, i) => <span key={i} className={i % 2 ? 'outline' : ''}>{t}</span>)}
+        </div>
+      </div>
+      <div className="tape tape-b">
+        <div className="tape-track rev">
+          {[...tickerItems.slice().reverse(), ...tickerItems.slice().reverse()].map((t, i) => <span key={i} className={i % 2 ? '' : 'outline'}>{t}</span>)}
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Eyebrow from './Eyebrow.jsx'
 import Icon from './Icon.jsx'
 import { CONTACT_EMAIL } from '../config.js'
-import { ALL_CURRENCIES, CURRENCIES, useCurrency } from '../currency.jsx'
+import { CURRENCY_ORDER, CURRENCIES, useCurrency } from '../currency.jsx'
 
 const planOptions = ['Profit Leak Audit', '60-day pilot', 'Retainer', 'Not sure yet']
 
@@ -48,13 +48,11 @@ export default function Contact({ plan, setPlan }) {
           <div><label htmlFor="f-email">Work email</label><input id="f-email" type="email" value={f.email} onChange={set('email')} autoComplete="email" required /></div>
           <div><label htmlFor="f-phone">Phone / WhatsApp</label><input id="f-phone" type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" /></div>
           <fieldset className="full cur-picker">
-            <legend>Which currency do you report in?</legend>
-            <div className="cur-cards" role="radiogroup" aria-label="Currency">
-              {ALL_CURRENCIES.map((k) => (
-                <button type="button" key={k} role="radio" aria-checked={cur === k} className={'cur-card' + (cur === k ? ' on' : '')} onClick={() => setCur(k, true)}>
-                  <span className="sym">{CURRENCIES[k].symbol}</span>
-                  <span className="code">{k}</span>
-                  <span className="reg">{CURRENCIES[k].label}</span>
+            <legend>Currency</legend>
+            <div className="cur-chips" role="radiogroup" aria-label="Currency">
+              {CURRENCY_ORDER.map((k) => (
+                <button type="button" key={k} role="radio" aria-checked={cur === k} className={'cur-chip' + (cur === k ? ' on' : '')} onClick={() => setCur(k, true)} title={CURRENCIES[k].label}>
+                  <span className="sym">{CURRENCIES[k].symbol}</span>{k}
                 </button>
               ))}
             </div>

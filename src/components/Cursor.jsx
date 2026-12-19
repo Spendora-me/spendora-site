@@ -22,9 +22,9 @@ export default function Cursor() {
       const lbl = t && t.getAttribute('data-cursor')
       r.classList.toggle('labelled', !!lbl)
       label.current.textContent = lbl || ''
-      const txt = !t && e.target.closest('h1, h2, h3, p, li, .val, .v, .amt, .giant, .ticker span')
+      const txt = !t && e.target.closest('h1, h2, h3, p, li, .val, .v, .amt, .giant, .tape span')
       r.classList.toggle('blend', !!txt)
-      const dark = !!(e.target.closest('.cta-box, footer') && !e.target.closest('form'))
+      const dark = !!(e.target.closest('.cta-box, footer, .tape') && !e.target.closest('form'))
       r.classList.toggle('on-dark', dark); dot.current.classList.toggle('on-dark', dark)
       r.classList.add('on'); dot.current.classList.add('on')
       kick()

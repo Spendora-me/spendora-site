@@ -710,3 +710,35 @@ form legend span { font-weight: 500; color: var(--wine); margin-left: 4px }
 .diff:hover .no { border-color: var(--wine) }
 .diff .no { font-size: 14.5px; white-space: nowrap; color: #0E0E10 }
 .diff .no s { text-decoration-color: rgba(142,27,58,.55); text-decoration-thickness: 1.5px }
+
+/* ---------- Compact currency chips (form) ---------- */
+.cur-chips { display: inline-flex; gap: 4px; padding: 4px; background: var(--paper-2); border-radius: 999px }
+.cur-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px 6px 6px; border: 0; border-radius: 999px; background: transparent; font: 600 13px var(--display); color: var(--ink-2); cursor: pointer; transition: background .3s, color .3s, box-shadow .3s }
+.cur-chip .sym { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); font-size: 12.5px; transition: background .3s, color .3s, transform .5s var(--ease) }
+.cur-chip:hover .sym { transform: rotateY(180deg) }
+.cur-chip.on { background: #0E0E10; color: #fff; box-shadow: 0 6px 16px -8px rgba(142,27,58,.8); animation: pop .35s var(--ease) }
+.cur-chip.on .sym { background: var(--wine); color: #fff }
+.spend-picker .band { padding: 9px 6px; font-size: 13px }
+
+/* ---------- Ticker: two crossing tapes ---------- */
+.ticker-sec { padding: 72px 0 96px; overflow: hidden; position: relative }
+.tape { position: relative; width: 110%; margin-left: -5%; overflow: hidden; padding: 22px 0; box-shadow: 0 20px 40px -20px rgba(10,10,12,.35) }
+.tape-a { background: #0E0E10; transform: rotate(-3deg); z-index: 2 }
+.tape-b { background: var(--wine); transform: rotate(2.2deg); margin-top: -34px; z-index: 1 }
+.tape-track { display: flex; gap: 0; width: max-content; animation: scroll 42s linear infinite }
+.tape-track.rev { animation-direction: reverse; animation-duration: 48s }
+.tape:hover .tape-track { animation-play-state: paused }
+.tape span { display: inline-flex; align-items: center; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4.4vw, 60px); letter-spacing: -.035em; line-height: 1; color: #fff; padding: 0 28px; transition: color .3s, -webkit-text-stroke-color .3s }
+.tape span::after { content: "✦"; font-size: .42em; margin-left: 56px; color: #E7A9B9 }
+.tape-b span::after { color: #0E0E10 }
+.tape span.outline { color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.85) }
+.tape span:hover { color: #E7A9B9; -webkit-text-stroke-color: transparent }
+.tape-b span:hover { color: #0E0E10 }
+.ticker { display: none }
+@media (max-width: 760px) { .tape { padding: 14px 0 } .tape-b { margin-top: -22px } .tape span { padding: 0 18px } .tape span::after { margin-left: 36px } .ticker-sec { padding: 48px 0 64px } }
+@media (prefers-reduced-motion: reduce) { .tape-track { animation: none } }
+.tape-b { margin-top: 6px }
+.ticker-sec { padding: 96px 0 56px }
+@media (max-width: 760px) { .tape-b { margin-top: 4px } .tape-a { transform: rotate(-2deg) } .tape-b { transform: rotate(1.6deg) } }
+.tape-b { margin-top: 58px }
+@media (max-width: 760px) { .tape-b { margin-top: 18px } }
