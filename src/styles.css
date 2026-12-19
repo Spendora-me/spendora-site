@@ -702,3 +702,11 @@ form legend span { font-weight: 500; color: var(--wine); margin-left: 4px }
 .cur-card { grid-template-columns: 1fr; grid-template-rows: auto auto auto; justify-items: center; text-align: center; row-gap: 4px; padding: 12px 6px 10px }
 .cur-card .sym { grid-row: auto; margin-bottom: 2px }
 .cur-card .reg { max-width: 100% }
+
+/* Crossed-out "what we don't do" labels: readable, not faded */
+.diff .no { font-size: 15px; font-weight: 600; color: #2A2A2E; background: var(--paper); border: 1px solid var(--line-2); padding: 6px 12px 6px 6px; border-radius: 999px; gap: 10px; margin-bottom: 36px }
+.diff .no s { text-decoration-color: var(--wine); text-decoration-thickness: 2.5px; text-decoration-skip-ink: none }
+.diff .no .x { width: 22px; height: 22px; background: var(--wine); color: #fff; font-size: 11px }
+.diff:hover .no { border-color: var(--wine) }
+.diff .no { font-size: 14.5px; white-space: nowrap; color: #0E0E10 }
+.diff .no s { text-decoration-color: rgba(142,27,58,.55); text-decoration-thickness: 1.5px }

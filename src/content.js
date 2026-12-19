@@ -10,7 +10,7 @@ export const tickerItems = [
 
 
 export const rules = [
-  { not: 'Running your campaigns', title: 'An independent second opinion', text: 'Keep your agency or in-house team. We check the work against your P&L.' },
+  { not: 'Running your ads', title: 'An independent second opinion', text: 'Keep your agency or in-house team. We check the work against your P&L.' },
   { not: '% of ad spend fees', title: 'Paid on margin, not budget', text: 'Our retainer is tied to margin improvement, never to how much you spend.' },
   { not: 'ROAS as the goal', title: 'Profit on ad spend', text: "We measure what's left after COGS, shipping, payment fees and returns." },
   { not: 'Long lock-ins', title: 'Start with one audit', text: 'A fixed-price audit first. Continue only if the findings are worth it.' },
