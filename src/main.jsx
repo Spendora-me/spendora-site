@@ -1,18 +1,16 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { hydrateRoot, createRoot } from 'react-dom/client'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/inter-tight'
 import '@fontsource/instrument-serif/400.css'
 import '@fontsource/instrument-serif/400-italic.css'
-import App from './App.jsx'
-import SampleAudit from './SampleAudit.jsx'
-import LegalPage, { LEGAL_PAGES } from './LegalPage.jsx'
+import Root from './Root.jsx'
 import './styles.css'
 import { loadAnalytics } from './analytics.js'
 
 loadAnalytics()
 
-const path = location.pathname.replace(/\/$/, '')
-const page = LEGAL_PAGES[path] ? <LegalPage path={path} /> : path === '/sample-audit' ? <SampleAudit /> : <App />
-
-createRoot(document.getElementById('root')).render(<StrictMode>{page}</StrictMode>)
+const el = document.getElementById('root')
+const app = <Root path={location.pathname.replace(/\/(index\.html)?$/, '') || '/'} />
+// Built pages arrive pre-rendered; the dev server sends an empty shell.
+if (el.firstElementChild) hydrateRoot(el, app)
+else createRoot(el).render(app)

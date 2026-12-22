@@ -7,7 +7,7 @@ const links = [
   ['#pricing', 'Pricing'], ['#faq', 'FAQ'],
 ]
 
-export default function Header() {
+export default function Header({ base = '' }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   useEffect(() => {
@@ -19,13 +19,13 @@ export default function Header() {
   return (
     <header id="top" className={scrolled ? 'scrolled' : ''}>
       <nav className="nav">
-        <Logo />
+        <Logo base={base} />
         <ul id="menu" className={open ? 'open' : ''}>
           {links.map(([href, label]) => (
-            <li key={href}><a href={href} onClick={() => setOpen(false)}>{label}</a></li>
+            <li key={href}><a href={base + href} onClick={() => setOpen(false)}>{label}</a></li>
           ))}
         </ul>
-        <a href="#contact" className="btn btn-dark">Request an audit <span className="arrow"><Icon name="arrow" size={14} stroke={2.2} /></span></a>
+        <a href={base + '#contact'} className="btn btn-dark">Request an audit <span className="arrow"><Icon name="arrow" size={14} stroke={2.2} /></span></a>
         <button className="menu-btn" aria-label="Open menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           <span /><span />
         </button>

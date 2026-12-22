@@ -945,3 +945,35 @@ footer .copy-links a { color: rgba(255,255,255,.8); text-decoration: none }
 footer .copy-links a:hover { color: #E7A9B9 }
 .cta-box form .form-note { font-size: 13px; margin: 0; color: #5B5359; text-align: center }
 .cta-box form .form-note a { color: var(--wine) }
+
+/* ===== Tool pages (RTO calculator) ===== */
+.tool { padding: 140px 0 0 }
+.crumbs { font-size: 13.5px; color: var(--slate); margin-bottom: 22px }
+.crumbs a, .calc-note a { color: var(--wine); text-underline-offset: 3px }
+.tool h1 { font-size: clamp(38px, 6vw, 72px); letter-spacing: -.05em; font-weight: 800; line-height: 1; margin: 0 0 18px; max-width: 900px }
+.tool h1 .serif { color: var(--wine) }
+.tool-lead { font-size: 18px; max-width: 680px; margin: 0 0 40px }
+.calc-reset { all: unset; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--wine); text-decoration: underline; text-underline-offset: 3px }
+.calc-reset:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; border-radius: 4px }
+.prose { max-width: 720px; margin: 88px auto 0 }
+.prose h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.035em; margin: 56px 0 14px }
+.prose h3 { font-size: 19px; margin: 28px 0 8px }
+.prose p, .prose li { font-size: 17px; line-height: 1.65 }
+.prose p + p { margin-top: 12px }
+.prose ul { padding-left: 20px; margin: 0 }
+.prose li + li { margin-top: 12px }
+.prose b { color: var(--ink) }
+.formula { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px }
+.ex-table { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; margin: 20px 0 }
+.ex-table table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums }
+.ex-table th, .ex-table td { text-align: left; padding: 12px 16px; border-top: 1px solid var(--line) }
+.ex-table td, .ex-table thead th + th { text-align: right; white-space: nowrap }
+.ex-table thead th { border-top: 0; color: var(--ink) }
+.ex-table tbody th { font-weight: 500 }
+.ex-table .sum th, .ex-table .sum td { font-weight: 700; color: var(--wine) }
+.tool-cta { margin-top: 64px; padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: 24px }
+.tool-cta h2 { margin-top: 0 }
+.tool-cta div { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px }
+@media (max-width: 760px) { .tool { padding-top: 110px } .ex-table th, .ex-table td { padding: 10px 12px; font-size: 14px } }
+/* keep the results in view while the lower sliders move */
+@media (min-width: 1025px) { .tool .calc-shell { overflow: clip } .calc-stick { position: sticky; top: 110px } }

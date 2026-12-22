@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 // Any action that brings a visitor closer to us (audit / contact / WhatsApp / send)
 // sets html.cta-hot while hovered or focused; the logo's water level reacts to it.
-const SEL = 'a[href="#contact"], a[href^="mailto:"], .wa, #contact button[type="submit"], [data-cta]'
+const SEL = 'a[href$="#contact"], a[href^="mailto:"], .wa, #contact button[type="submit"], [data-cta]'
 
 export default function useCtaHot() {
   useEffect(() => {

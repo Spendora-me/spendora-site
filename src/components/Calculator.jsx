@@ -100,6 +100,7 @@ export default function Calculator() {
             </div>
             <div className={'verdict' + (warn ? ' warn' : '')}><span className="dot" />{verdict}</div>
             <p className="calc-note">Simplified on purpose: it excludes discounts, sales tax/VAT/GST, packaging, staff and fixed costs, and assumes returned stock is resold. A real audit works campaign by campaign with your actual data.</p>
+            <p className="calc-note"><a href="/rto-cod-profit-calculator/">Selling cash on delivery? Compare COD and prepaid profit →</a></p>
           </div>
         </div>
       </div>
