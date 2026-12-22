@@ -5,10 +5,11 @@ export const SOCIALS = {
   LinkedIn: 'https://www.linkedin.com/company/spendorahq/',
   Instagram: 'https://www.instagram.com/spendorahq/',
 }
+export const TAGLINE = 'Find where your ad spend leaks'
 export const PAGES = {
   '/': {
-    title: 'Spendora | Meta and Google ads audits for D2C brands',
-    description: "Spendora audits your existing Meta and Google ad data against your margins, RTO and inventory to find where ad spend leaks. We don't run your ads.",
+    title: 'Spendora | Find where your ad spend leaks on Meta & Google',
+    description: "Find where your ad spend leaks. Spendora audits D2C brands' Meta and Google ads against margins, returns and stock. We don't run your ads.",
   },
   '/rto-cod-profit-calculator': {
     name: 'RTO and COD profit calculator',
@@ -28,7 +29,7 @@ export const pageUrl = (path) => SITE + (path === '/' ? '/' : path + '/')
 
 // Facts only: anything added here must also be true and visible on the site.
 export function jsonLd(path) {
-  const org = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Spendora', url: SITE + '/', logo: SITE + '/logo.png', email: 'growth@spendora.me', sameAs: Object.values(SOCIALS), description: PAGES['/'].description }
+  const org = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Spendora', slogan: TAGLINE, url: SITE + '/', logo: SITE + '/logo.png', email: 'growth@spendora.me', sameAs: Object.values(SOCIALS), description: PAGES['/'].description }
   const graph = path === '/'
     ? [org, { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Spendora', url: SITE + '/', publisher: { '@id': SITE + '/#org' } }]
     : [{ '@type': 'BreadcrumbList', itemListElement: [
