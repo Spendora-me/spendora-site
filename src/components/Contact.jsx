@@ -61,10 +61,10 @@ export default function Contact({ plan, setPlan }) {
           <p style={{ marginTop: 28 }}>Prefer email? <a href={`mailto:${CONTACT_EMAIL}`} className="mail-link">{CONTACT_EMAIL}</a></p>
         </div>
         <form noValidate onSubmit={submit}>
-          <div><label htmlFor="f-name">Your name</label><input id="f-name" value={f.name} onChange={set('name')} autoComplete="name" required /></div>
-          <div><label htmlFor="f-brand">Brand</label><input id="f-brand" value={f.brand} onChange={set('brand')} autoComplete="organization" required /></div>
-          <div><label htmlFor="f-email">Work email</label><input id="f-email" type="email" value={f.email} onChange={set('email')} autoComplete="email" required /></div>
-          <div><label htmlFor="f-phone">Phone / WhatsApp</label><input id="f-phone" type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" /></div>
+          <div><label htmlFor="f-name">Your name</label><input id="f-name" name="name" value={f.name} onChange={set('name')} autoComplete="name" required /></div>
+          <div><label htmlFor="f-brand">Brand</label><input id="f-brand" name="brand" value={f.brand} onChange={set('brand')} autoComplete="organization" required /></div>
+          <div><label htmlFor="f-email">Work email</label><input id="f-email" name="email" type="email" value={f.email} onChange={set('email')} autoComplete="email" required /></div>
+          <div><label htmlFor="f-phone">Phone / WhatsApp</label><input id="f-phone" name="phone" type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" /></div>
           <fieldset className="full cur-picker">
             <legend>Currency</legend>
             <div className="cur-chips" role="radiogroup" aria-label="Currency">
@@ -84,8 +84,8 @@ export default function Contact({ plan, setPlan }) {
             </div>
           </fieldset>
           <div className="full"><label htmlFor="f-plan">Interested in</label>
-            <select id="f-plan" value={plan} onChange={(e) => setPlan(e.target.value)}>{planOptions.map((o) => <option key={o}>{o}</option>)}</select></div>
-          <div className="full"><label htmlFor="f-msg">What's bothering you about your ads? (optional)</label><textarea id="f-msg" value={f.message} onChange={set('message')} /></div>
+            <select id="f-plan" name="plan" value={plan} onChange={(e) => setPlan(e.target.value)}>{planOptions.map((o) => <option key={o}>{o}</option>)}</select></div>
+          <div className="full"><label htmlFor="f-msg">What's bothering you about your ads? (optional)</label><textarea id="f-msg" name="message" value={f.message} onChange={set('message')} /></div>
           <div className="full"><button type="submit" className="btn btn-dark" disabled={sending}>{sending ? 'Sending…' : 'Send request'} <span className="arrow"><Icon name="arrow" size={14} stroke={2.2} /></span></button></div>
           <p className="form-note full">We use these details to reply to your enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
           <p className="form-msg full" role="status" style={msg.error ? { color: 'var(--amber-text)' } : undefined}>{msg.text}</p>

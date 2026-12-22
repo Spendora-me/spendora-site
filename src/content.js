@@ -60,6 +60,7 @@ export const founders = [
 ]
 
 export const faqs = [
+  { q: 'What is a Profit Leak Audit?', a: 'A Profit Leak Audit is a one-off review of your Meta and Google ad spend against your product costs, shipping, returns and stock. It shows which campaigns make a profit, where money is leaking, and what to fix first. Our access to your ad accounts is read-only.' },
   { q: 'Do you run or manage our ads?', a: "No. Your agency or in-house team keeps running the account. We analyse the data and tell you what's leaking and what to change." },
   { q: 'What access do you need?', a: 'Read-only access to Meta Ads Manager and Google Ads, your order export (Shopify or similar) with delivery status, and a sheet of product costs. We never need permission to edit or spend.' },
   { q: 'Who is this for?', a: 'D2C and e-commerce brands that spend meaningfully on Meta and Google ads, wherever they sell. It matters most for brands with cash-on-delivery, high return rates or a wide range of product margins.' },

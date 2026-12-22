@@ -28,7 +28,7 @@ export default function RtoCalculatorPage() {
     <CurrencyContext.Provider value={{ cur, setCur, pinned: true }}>
       <Cursor />
       <Header base="/" />
-      <main className="tool">
+      <main id="main" tabIndex={-1} className="tool">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb"><a href="/">Spendora</a> <span aria-hidden="true">/</span> <span aria-current="page">RTO and COD profit calculator</span></nav>
           <h1>RTO and COD <span className="serif">profit</span> calculator</h1>

@@ -27,7 +27,7 @@ export default function App() {
     <CurrencyContext.Provider value={{ cur, setCur, pinned }}>
       <Cursor />
       <Header />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Rules />
         <Leaks />

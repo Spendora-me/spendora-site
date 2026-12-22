@@ -310,7 +310,7 @@ footer { padding: 96px 0 0; overflow: hidden }
 .foot { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap }
 .foot p { font-size: 14.5px; max-width: 340px; margin-top: 14px }
 .foot-links { display: flex; gap: 64px }
-.foot-links h4 { font-size: 13px; margin-bottom: 14px; font-family: 'Inter Variable', sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--slate); font-weight: 600 }
+.foot-links h3 { font-size: 13px; margin-bottom: 14px; font-family: 'Inter Variable', sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--slate); font-weight: 600 }
 .foot-links a { display: block; font-size: 15px; text-decoration: none; padding: 4px 0; color: var(--ink-2) }
 .foot-links a:hover { color: var(--teal-text) }
 .copy { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px }
@@ -599,7 +599,7 @@ input[type=range] { background: linear-gradient(90deg, #0E0E10 var(--p, 50%), va
 /* Dark footer */
 footer { background: #0B0B0C; color: rgba(255,255,255,.6); margin-top: 96px }
 footer .logo { color: #fff }
-footer .foot-links h4 { color: rgba(255,255,255,.45) }
+footer .foot-links h3 { color: rgba(255,255,255,.45) }
 footer .foot-links a { color: rgba(255,255,255,.8) }
 footer .foot-links a:hover { color: #E7A9B9 }
 footer .copy { border-color: rgba(255,255,255,.1) }
@@ -983,3 +983,8 @@ footer .copy-links a:hover { color: #E7A9B9 }
 .socials a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.8); transition: background .25s, color .25s, border-color .25s, transform .3s var(--ease) }
 .socials a:hover { background: var(--wine); border-color: var(--wine); color: #fff; transform: translateY(-3px) }
 .socials a:focus-visible { outline: 2px solid #E7A9B9; outline-offset: 3px }
+
+/* ===== Skip link: visible only on keyboard focus ===== */
+.skip-link { position: fixed; left: 16px; top: 12px; z-index: 1000; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; transform: translateY(-200%) }
+.skip-link:focus { transform: none; outline: 3px solid var(--wine); outline-offset: 2px }
+main:focus { outline: none }

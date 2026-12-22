@@ -11,8 +11,8 @@ export default function Faq() {
           <p>{CONTACT_HINT}</p>
         </div>
         <div className="faq reveal" style={{ '--d': '.1s' }}>
-          {faqs.map((f) => (
-            <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+          {faqs.map((f, i) => (
+            <details key={f.q} open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>
           ))}
         </div>
       </div>

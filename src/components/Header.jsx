@@ -17,6 +17,8 @@ export default function Header({ base = '' }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   return (
+    <>
+    <a href="#main" className="skip-link">Skip to main content</a>
     <header id="top" className={scrolled ? 'scrolled' : ''}>
       <nav className="nav">
         <Logo base={base} />
@@ -31,5 +33,6 @@ export default function Header({ base = '' }) {
         </button>
       </nav>
     </header>
+    </>
   )
 }
