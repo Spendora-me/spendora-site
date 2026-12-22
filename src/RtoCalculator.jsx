@@ -66,6 +66,7 @@ function Form({ cur }) {
       : `COD orders stay profitable until RTO reaches about ${be}. You entered ${v.codRto}%.`
 
   return (
+    <>
     <div className="calc-shell">
       <div className="calc-inputs">
         <div className="calc-top"><span>Your numbers</span><CurrencySwitch /></div>
@@ -94,9 +95,10 @@ function Form({ cur }) {
           <div className="wf total"><span>Monthly profit after ads</span><b style={{ color: o.monthly < 0 ? 'var(--amber-text)' : 'var(--teal-text)' }}>{big(o.monthly)}</b></div>
         </div>
         <div className={'verdict' + (o.cod < 0 ? ' warn' : '')}><span className="dot" />{verdict}</div>
-        <p className="calc-note">The starting values are examples, not industry averages. The result leaves out tax, discounts, packaging, staff and fixed costs, and assumes returned stock can be resold at full price.</p>
        </div>
       </div>
     </div>
+    <p className="calc-note">The starting values are examples, not industry averages. The result leaves out tax, discounts, packaging, staff and fixed costs, and assumes returned stock can be resold at full price.</p>
+    </>
   )
 }

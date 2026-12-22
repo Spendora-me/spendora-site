@@ -1,5 +1,10 @@
 // Every public page: used by the pre-render step for titles, descriptions, canonicals and the sitemap.
 export const SITE = 'https://spendora.me'
+export const SOCIALS = {
+  X: 'https://x.com/spendorahq',
+  LinkedIn: 'https://www.linkedin.com/company/spendorahq/',
+  Instagram: 'https://www.instagram.com/spendorahq/',
+}
 export const PAGES = {
   '/': {
     title: 'Spendora | Meta and Google ads audits for D2C brands',
@@ -23,7 +28,7 @@ export const pageUrl = (path) => SITE + (path === '/' ? '/' : path + '/')
 
 // Facts only: anything added here must also be true and visible on the site.
 export function jsonLd(path) {
-  const org = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Spendora', url: SITE + '/', logo: SITE + '/logo.png', email: 'growth@spendora.me', description: PAGES['/'].description }
+  const org = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Spendora', url: SITE + '/', logo: SITE + '/logo.png', email: 'growth@spendora.me', sameAs: Object.values(SOCIALS), description: PAGES['/'].description }
   const graph = path === '/'
     ? [org, { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Spendora', url: SITE + '/', publisher: { '@id': SITE + '/#org' } }]
     : [{ '@type': 'BreadcrumbList', itemListElement: [
