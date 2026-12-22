@@ -36,14 +36,14 @@ function RepeatViz() {
   return (
     <svg className="viz" viewBox="0 0 420 120" fill="none" aria-hidden="true">
       <rect x="0" y="20" width="120" height="80" rx="14" fill="#fff" stroke="rgba(20,20,22,.1)" />
-      <text x="60" y="55" textAnchor="middle" fontSize="12" fill="#6E6870" fontFamily="Inter">Returning buyer</text>
-      <text x="60" y="76" textAnchor="middle" fontSize="15" fontWeight="700" fill="#0E0E10" fontFamily="Inter Tight">1,800 order</text>
+      <text x="60" y="55" textAnchor="middle" fontSize="12" fill="#6E6870" fontFamily="Inter Variable">Returning buyer</text>
+      <text x="60" y="76" textAnchor="middle" fontSize="15" fontWeight="700" fill="#0E0E10" fontFamily="Inter Tight Variable">1,800 order</text>
       <path d="M124 60 C 180 60, 200 30, 250 30" stroke="#1C1C1E" strokeWidth="2" strokeDasharray="4 5" />
       <path d="M124 60 C 180 60, 200 90, 250 90" stroke="#8E1B3A" strokeWidth="2" strokeDasharray="4 5" />
       <rect x="254" y="12" width="166" height="38" rx="10" fill="#EFEDEB" />
-      <text x="337" y="36" textAnchor="middle" fontSize="12.5" fill="#1C1C1E" fontFamily="Inter" fontWeight="600">Would have bought anyway</text>
+      <text x="337" y="36" textAnchor="middle" fontSize="12.5" fill="#1C1C1E" fontFamily="Inter Variable" fontWeight="600">Would have bought anyway</text>
       <rect x="254" y="70" width="166" height="38" rx="10" fill="#F6E6EA" />
-      <text x="337" y="94" textAnchor="middle" fontSize="12.5" fill="#7A1430" fontFamily="Inter" fontWeight="600">Ad claims the sale</text>
+      <text x="337" y="94" textAnchor="middle" fontSize="12.5" fill="#7A1430" fontFamily="Inter Variable" fontWeight="600">Ad claims the sale</text>
     </svg>
   )
 }

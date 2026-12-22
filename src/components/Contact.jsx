@@ -87,6 +87,7 @@ export default function Contact({ plan, setPlan }) {
             <select id="f-plan" value={plan} onChange={(e) => setPlan(e.target.value)}>{planOptions.map((o) => <option key={o}>{o}</option>)}</select></div>
           <div className="full"><label htmlFor="f-msg">What's bothering you about your ads? (optional)</label><textarea id="f-msg" value={f.message} onChange={set('message')} /></div>
           <div className="full"><button type="submit" className="btn btn-dark" disabled={sending}>{sending ? 'Sending…' : 'Send request'} <span className="arrow"><Icon name="arrow" size={14} stroke={2.2} /></span></button></div>
+          <p className="form-note full">We use these details to reply to your enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
           <p className="form-msg full" role="status" style={msg.error ? { color: 'var(--amber-text)' } : undefined}>{msg.text}</p>
         </form>
         </div>

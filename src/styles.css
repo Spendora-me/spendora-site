@@ -18,7 +18,7 @@
   --shadow-sm: 0 1px 2px rgba(10,10,12, .05), 0 2px 8px rgba(10,10,12, .04);
   --shadow-md: 0 2px 4px rgba(10,10,12, .04), 0 12px 32px rgba(10,10,12, .08);
   --shadow-lg: 0 4px 8px rgba(10,10,12, .04), 0 30px 80px -20px rgba(10,10,12, .22);
-  --display: 'Inter Tight', Inter, system-ui, sans-serif;
+  --display: 'Inter Tight Variable', 'Inter Variable', system-ui, sans-serif;
   --serif: 'Instrument Serif', Georgia, serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -26,7 +26,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html { scroll-behavior: smooth; scroll-padding-top: 96px }
 body {
-  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family: 'Inter Variable', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   background: var(--paper); color: var(--slate); line-height: 1.6; font-size: 17px;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
@@ -258,7 +258,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb { outline: 3px solid rgba(
 .price .badge { position: absolute; top: -13px; left: 34px; box-shadow: var(--shadow-sm); border: 1px solid #E9C6CF; background: var(--amber-soft); color: var(--amber-text); font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px }
 .price h3 { font-size: 20px; letter-spacing: -.02em }
 .price .amt { font-family: var(--display); font-size: 52px; font-weight: 700; color: var(--ink); margin: 26px 0 4px; letter-spacing: -.045em; line-height: 1 }
-.price .amt small { font-family: Inter, sans-serif; font-size: 15px; font-weight: 500; color: var(--slate); letter-spacing: 0 }
+.price .amt small { font-family: 'Inter Variable', sans-serif; font-size: 15px; font-weight: 500; color: var(--slate); letter-spacing: 0 }
 .price .sub { font-size: 14.5px; margin: 10px 0 28px; min-height: 44px }
 .price ul { list-style: none; margin-bottom: 32px; flex: 1; border-top: 1px solid var(--line); padding-top: 22px }
 .price li { padding: 7px 0 7px 30px; position: relative; font-size: 15px; color: var(--ink-2) }
@@ -310,7 +310,7 @@ footer { padding: 96px 0 0; overflow: hidden }
 .foot { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap }
 .foot p { font-size: 14.5px; max-width: 340px; margin-top: 14px }
 .foot-links { display: flex; gap: 64px }
-.foot-links h4 { font-size: 13px; margin-bottom: 14px; font-family: Inter, sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--slate); font-weight: 600 }
+.foot-links h4 { font-size: 13px; margin-bottom: 14px; font-family: 'Inter Variable', sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--slate); font-weight: 600 }
 .foot-links a { display: block; font-size: 15px; text-decoration: none; padding: 4px 0; color: var(--ink-2) }
 .foot-links a:hover { color: var(--teal-text) }
 .copy { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px }
@@ -402,7 +402,7 @@ footer { padding: 96px 0 0; overflow: hidden }
 .mock-body { grid-template-columns: 1.6fr 1fr }
 .mock-toolbar { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
 .tabs { display: inline-flex; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 4px }
-.tabs button { border: 0; background: none; font: 500 13px Inter, sans-serif; color: var(--slate); padding: 7px 14px; border-radius: 9px; cursor: pointer; transition: background .25s, color .25s }
+.tabs button { border: 0; background: none; font: 500 13px 'Inter Variable', sans-serif; color: var(--slate); padding: 7px 14px; border-radius: 9px; cursor: pointer; transition: background .25s, color .25s }
 .tabs button:hover { color: var(--ink) }
 .tabs button.on { background: var(--ink); color: #fff }
 .toolbar-right { display: flex; gap: 12px; align-items: center }
@@ -925,3 +925,23 @@ html.cta-hot .mark .mark-water { transform: translateY(-46px) }
   .sa-sec { break-inside: avoid }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
 }
+
+/* ===== Policy pages ===== */
+.legal { max-width: 780px }
+.legal h1 { margin: 36px 0 8px }
+.legal h2 { margin: 36px 0 10px }
+.legal p, .legal li { font-size: 16px; line-height: 1.65 }
+.legal .sa-lead { font-size: 18px; margin: 24px 0 0 }
+.legal .legal-date { font-size: 13.5px; color: #6E6870; margin: 0 }
+.legal p + p, .legal ul, .legal ul + p { margin-top: 12px }
+.legal ul { padding-left: 20px }
+.legal li + li { margin-top: 8px }
+.legal b { color: var(--ink) }
+.legal a { color: var(--wine); text-underline-offset: 3px }
+.legal-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid #EEE7E8; font-size: 14px; font-weight: 600 }
+.legal-nav a[aria-current] { color: var(--ink); text-decoration: none }
+.copy-links { display: flex; flex-wrap: wrap; gap: 8px 20px }
+footer .copy-links a { color: rgba(255,255,255,.8); text-decoration: none }
+footer .copy-links a:hover { color: #E7A9B9 }
+.cta-box form .form-note { font-size: 13px; margin: 0; color: #5B5359; text-align: center }
+.cta-box form .form-note a { color: var(--wine) }

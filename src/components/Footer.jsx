@@ -12,7 +12,7 @@ export default function Footer() {
             <div><h4>Contact</h4><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><a href="#contact">Request an audit</a></div>
           </div>
         </div>
-        <div className="copy"><span>© {new Date().getFullYear()} Spendora. All rights reserved.</span><span>Not affiliated with Meta or Google.</span></div>
+        <div className="copy"><span>© {new Date().getFullYear()} Spendora. All rights reserved.</span><nav className="copy-links" aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a></nav><span>Not affiliated with Meta or Google.</span></div>
       </div>
       <div className="giant" aria-hidden="true">spendora</div>
     </footer>

@@ -14,4 +14,6 @@ export const CF_ANALYTICS_TOKEN = 'd1a520a7b844434a8f6a18014e95f93c'
 // ===== Contact form backend (Formspree) =====
 // Paste the form id from https://formspree.io (the part after /f/, e.g. "xyzabcd").
 // While empty, the form falls back to opening a prefilled email.
+// Before setting it, update src/LegalPage.jsx: the privacy policy says the form only opens an
+// email app, and lists every provider that receives enquiry data.
 export const FORMSPREE_ID = ''
