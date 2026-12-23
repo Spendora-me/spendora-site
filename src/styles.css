@@ -1067,3 +1067,26 @@ main:focus { outline: none }
   .table-tile .crow { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) }
   .table-tile .cname { gap: 7px }
 }
+
+/* Big logo at the top of the page (Amb, 23 Dec 2026): starts large, the water pours
+   into the S and the word wipes in on load, then both shrink into the bar on scroll. */
+.nav { transition: background .35s, border-color .35s, box-shadow .35s, height .45s var(--ease) }
+header .logo { font-size: 24px; transition: font-size .45s var(--ease) }
+header .logo .mark { width: 1.42em; height: 1.42em }
+header:not(.scrolled) .logo { font-size: 34px }
+header:not(.scrolled) .nav { height: 84px }
+@media (max-width: 960px) {
+  header:not(.scrolled) .logo { font-size: 28px }
+  header:not(.scrolled) .nav { height: 66px }
+}
+header .mark .mark-water { animation: mark-pour 1.8s cubic-bezier(.22, 1, .36, 1) .25s backwards }
+@keyframes mark-pour { from { transform: translateY(64px) } to { transform: translateY(0) } }
+header .logo-word { animation: word-wipe .9s cubic-bezier(.22, 1, .36, 1) .6s backwards }
+@keyframes word-wipe {
+  from { clip-path: inset(-20% 100% -20% 0); opacity: .3 }
+  to { clip-path: inset(-20% 0 -20% 0); opacity: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  header .mark .mark-water, header .logo-word { animation: none }
+  .nav, header .logo { transition: none }
+}
