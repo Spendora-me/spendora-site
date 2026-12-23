@@ -1090,3 +1090,8 @@ header .logo-word { animation: word-wipe .9s cubic-bezier(.22, 1, .36, 1) .6s ba
   header .mark .mark-water, header .logo-word { animation: none }
   .nav, header .logo { transition: none }
 }
+/* small laptops/tablets: keep the big logo from squeezing the menu onto two lines */
+@media (min-width: 961px) and (max-width: 1060px) {
+  header:not(.scrolled) .logo { font-size: 26px }
+  .nav ul a { padding-left: 10px; padding-right: 10px; white-space: nowrap }
+}
