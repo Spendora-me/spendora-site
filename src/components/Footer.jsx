@@ -1,5 +1,5 @@
 import Logo from './Logo.jsx'
-import { CONTACT_EMAIL } from '../config.js'
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF } from '../config.js'
 import { SOCIALS } from '../pages.js'
 
 const GLYPHS = {
@@ -22,7 +22,7 @@ export default function Footer({ base = '' }) {
           </div>
           <div className="foot-links">
             <div><h3>Explore</h3><a href={base + '#leaks'}>What we find</a><a href={base + '#calculator'}>ROAS check</a><a href="/rto-cod-profit-calculator/">RTO calculator</a><a href="/sample-audit/">Sample audit</a><a href={base + '#pricing'}>Pricing</a><a href={base + '#faq'}>FAQ</a></div>
-            <div><h3>Contact</h3><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><a href={base + '#contact'}>Request an audit</a></div>
+            <div><h3>Contact</h3><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><a href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a><a href={base + '#contact'}>Request an audit</a></div>
           </div>
         </div>
         <div className="copy"><span>© {new Date().getFullYear()} Spendora. All rights reserved.</span><nav className="copy-links" aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a></nav><span>Not affiliated with Meta or Google.</span></div>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Eyebrow from './Eyebrow.jsx'
 import Icon from './Icon.jsx'
-import { CONTACT_EMAIL, FORMSPREE_ID } from '../config.js'
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, FORMSPREE_ID } from '../config.js'
 import { CURRENCY_ORDER, CURRENCIES, useCurrency } from '../currency.jsx'
 
 const planOptions = ['Profit Leak Audit', '60-day pilot', 'Retainer', 'Not sure yet']
@@ -59,6 +59,7 @@ export default function Contact({ plan, setPlan }) {
             <li>Founder-led from the first call to the report</li>
           </ul>
           <p style={{ marginTop: 28 }}>Prefer email? <a href={`mailto:${CONTACT_EMAIL}`} className="mail-link">{CONTACT_EMAIL}</a></p>
+          <p style={{ marginTop: 10 }}>Prefer to call? <a href={CONTACT_PHONE_HREF} className="mail-link" style={{ whiteSpace: 'nowrap' }}>{CONTACT_PHONE}</a></p>
         </div>
         <form noValidate onSubmit={submit}>
           <div><label htmlFor="f-name">Your name</label><input id="f-name" name="name" value={f.name} onChange={set('name')} autoComplete="name" required /></div>

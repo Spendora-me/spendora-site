@@ -5,6 +5,8 @@ export const WHATSAPP_NUMBER = ''
 export const WHATSAPP_TEXT = "Hi Spendora, I'd like to know more about the Profit Leak Audit."
 
 export const CONTACT_EMAIL = 'growth@spendora.me'
+export const CONTACT_PHONE = '+91 96991 37426'
+export const CONTACT_PHONE_HREF = 'tel:' + CONTACT_PHONE.replace(/\s/g, '')
 
 // ===== Analytics (Cloudflare Web Analytics, free, no cookies) =====
 // Paste the token from Cloudflare dashboard > Analytics & Logs > Web Analytics > Add site
