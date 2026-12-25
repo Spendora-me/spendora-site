@@ -1,7 +1,7 @@
 import Mark from './components/Mark.jsx'
 import { CONTACT_EMAIL } from './config.js'
 
-const UPDATED = '22 December 2026'
+const UPDATED = '26 December 2026'
 const Mail = () => <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
 const Ext = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 
@@ -15,7 +15,7 @@ function Privacy() {
 
       <h2>What we collect and why</h2>
       <ul>
-        <li><b>Enquiries.</b> Your name, brand, email address, phone number if you give it, currency, monthly ad spend range, the service you are interested in and your message. We use this to reply to you and discuss an audit.</li>
+        <li><b>Enquiries.</b> Your name, brand, email address, phone number if you give it, currency, monthly ad spend range, the service you are interested in and your message. We use this to reply to you and discuss an audit. If you message us on WhatsApp or call, we also receive your number and what you tell us.</li>
         <li><b>Site statistics.</b> Cloudflare Web Analytics gives us totals such as page views, referring sites, countries, browsers and page speed. We use these to improve the site.</li>
         <li><b>Technical logs.</b> Our host, GitHub Pages, logs visitors' IP addresses for security purposes. We do not have access to those logs.</li>
       </ul>
@@ -33,6 +33,7 @@ function Privacy() {
         <li><b>Hostinger</b> hosts our email. <Ext href="https://www.hostinger.com/legal/privacy-policy">Privacy policy</Ext></li>
         <li><b>GitHub</b> hosts this website. <Ext href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Privacy statement</Ext></li>
         <li><b>Cloudflare</b> provides site statistics. <Ext href="https://www.cloudflare.com/privacypolicy/">Privacy policy</Ext></li>
+        <li><b>WhatsApp</b> carries your messages if you choose to contact us there. <Ext href="https://www.whatsapp.com/legal/privacy-policy">Privacy policy</Ext></li>
       </ul>
       <p>We may also disclose data where the law requires it. We read enquiries in India, and these providers may process data in other countries, including the United States, under their own transfer arrangements.</p>
 
